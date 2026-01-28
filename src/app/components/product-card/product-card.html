@@ -1,0 +1,9 @@
+<div class="card">
+    <h3> {{ product.productName | uppercase }} </h3>
+    <p>Giá: {{ product.price | currency }} VNĐ</p>
+    <p *ngIf="product.isOutofStock" style="color: red;">Hết hàng</p>
+    <button type="button" [disabled]="product.isOutofStock" (click)="onBuy()">Mua</button>
+    <button type="button" style="color: red;" (click)="deleteMe()">Xóa sản phẩm</button>
+    <span>Lượt thích sản phẩm: {{product.likes}}</span>
+    <button (click)="like()"> ❤️ Thả tim</button>
+</div>
